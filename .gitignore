@@ -1,4 +1,14 @@
-/target
-/.vscode
+# Build
+target/
 **/*.rs.bk
-Cargo.lock
+
+# Ambiente local
+/shell.nix
+/.envrc
+.direnv/
+/.vscode
+
+# Assets e arquivos locais
+/raw_resources
+/assets
+/scripts

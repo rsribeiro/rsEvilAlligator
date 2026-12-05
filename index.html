@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Evil Alligator</title>
+    <link data-trunk rel="rust" data-bin="evil_alligator" data-wasm-opt="z" />
+    <link data-trunk rel="copy-dir" href="assets" />
+    <link data-trunk rel="icon" href="assets/icone.png" />
+    <script>
+      (function () {
+        const audioContexts = [];
+        const userInputEvents = [
+          "click",
+          "contextmenu",
+          "auxclick",
+          "dblclick",
+          "mousedown",
+          "mouseup",
+          "pointerup",
+          "touchend",
+          "keydown",
+          "keyup",
+        ];
+
+        self.AudioContext = new Proxy(self.AudioContext, {
+          construct(target, args) {
+            const context = new target(...args);
+            audioContexts.push(context);
+            return context;
+          },
+        });
+
+        function resumeAll() {
+          let running = 0;
+          for (const context of audioContexts) {
+            if (context.state !== "running") {
+              context.resume();
+            } else {
+              running++;
+            }
+          }
+          if (running > 0 && running === audioContexts.length) {
+            for (const name of userInputEvents) {
+              document.removeEventListener(name, resumeAll);
+            }
+          }
+        }
+
+        for (const name of userInputEvents) {
+          document.addEventListener(name, resumeAll);
+        }
+      })();
+    </script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #000;
+      }
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      canvas {
+        outline: none;
+      }
+    </style>
+  </head>
+  <body></body>
+</html>

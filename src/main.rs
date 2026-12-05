@@ -1,5 +1,3 @@
-extern crate eangine;
-
 fn main() {
-    eangine::game::run();
+    evil_alligator::game::run();
 }

@@ -1,21 +1,36 @@
 [package]
 name = "evil_alligator"
-version = "0.6.1"
-authors = ["Ricardo Ribeiro <ricardo@souzaribeiro.com>"]
-edition = "2018"
+version = "0.7.0"
+authors = ["Ricardo"]
+edition = "2024"
 categories = ["game"]
-homepage = "https://github.com/rsribeiro/rsEvilAlligator/"
-license = "MIT/Apache-2.0"
+license = "MIT OR Apache-2.0"
 readme = "README.md"
 repository = "https://github.com/rsribeiro/rsEvilAlligator/"
 
-[dependencies.eangine]
-version = "0.5.0"
+[dependencies]
+bevy = { version = "0.20", default-features = false, features = ["2d", "audio", "serialize"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+rand = "0.10"
 
-[patch.crates-io]
-quicksilver = { path = "../quicksilver" }
-eangine = { path = "../EAngine" }
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+winit = { version = "0.30", default-features = false }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+getrandom = { version = "0.4", features = ["wasm_js"] }
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
 
 [profile.release]
-lto = true
-opt-level = 's'
+codegen-units = 1
+lto = "thin"
+
+[profile.wasm-release]
+inherits = "release"
+opt-level = "s"
+strip = "debuginfo"
